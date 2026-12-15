@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "-w", "@mathsuivi/web"],
       "port": 5173
+    },
+    {
+      "name": "enquete-entreprises",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server", "enquete-entreprises", "-p", "4321", "-c-1"],
+      "port": 4321
     }
   ]
 }

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Individualisation des parcours — Entreprises · BTP CFA Occitanie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir:#000000;
+    --gris-moyen:#3F4648;
+    --gris-leger:#D1D3D5;
+    --jaune:#FFED00;
+    --blanc:#FFFFFF;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.12);
+    font-family:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--gris-leger);
+    color:var(--noir);
+    min-height:100vh;
+  }
+  h1,h2,h3,.titre-font{font-family:'Poppins',sans-serif;}
+  .app{display:flex;flex-direction:column;min-height:100vh;}
+
+  /* -------- Topbar -------- */
+  header.topbar{
+    background:var(--noir);
+    color:var(--blanc);
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.topbar::after{
+    content:"";
+    position:absolute;
+    right:-40px; top:-40px; bottom:-40px;
+    width:90px;
+    background:var(--jaune);
+    clip-path:polygon(35% 0, 100% 0, 100% 100%, 35% 100%, 0 50%);
+    opacity:.9;
+    z-index:0;
+  }
+  header.topbar > *{position:relative;z-index:1;}
+  .logo-mark{
+    width:46px;height:46px;position:relative;flex:none;
+  }
+  .logo-mark svg{width:100%;height:100%;display:block;}
+  .brand-text{line-height:1.15;}
+  .brand-text .b1{font-weight:800;font-size:15px;letter-spacing:.3px;}
+  .brand-text .b2{font-weight:500;font-size:11px;color:var(--gris-leger);}
+  .topbar-title{
+    margin-left:auto;margin-right:110px;
+    font-weight:600;font-size:14px;color:var(--jaune);
+    text-align:right;
+  }
+  @media (max-width:640px){.topbar-title{display:none;}}
+
+  /* -------- Layout -------- */
+  main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:36px 18px;}
+  .card{
+    background:var(--blanc);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    width:100%;
+    max-width:620px;
+    padding:32px;
+  }
+  .card.wide{max-width:960px;}
+
+  /* -------- Home -------- */
+  .home-title{font-size:26px;font-weight:800;margin:0 0 4px;}
+  .home-sub{color:var(--gris-moyen);margin:0 0 24px;font-size:14px;}
+  .espace-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:520px){.espace-grid{grid-template-columns:1fr;}}
+  .espace-btn{
+    border:2px solid var(--noir);
+    background:var(--blanc);
+    border-radius:var(--radius);
+    padding:22px 16px;
+    cursor:pointer;
+    text-align:left;
+    transition:.15s;
+    font-family:inherit;
+  }
+  .espace-btn:hover{background:var(--jaune);transform:translateY(-2px);}
+  .espace-btn .ico{font-size:28px;display:block;margin-bottom:10px;}
+  .espace-btn .t{font-weight:700;font-size:16px;display:block;}
+  .espace-btn .d{font-size:12.5px;color:var(--gris-moyen);display:block;margin-top:4px;}
+
+  /* -------- Form bits -------- */
+  label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px;}
+  input,select,textarea{
+    width:100%;padding:11px 12px;border:1.5px solid var(--gris-leger);
+    border-radius:10px;font-size:14px;font-family:inherit;background:var(--blanc);
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--noir);}
+  textarea{resize:vertical;min-height:70px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--noir);color:var(--blanc);border:none;
+    border-radius:10px;padding:12px 20px;font-weight:700;font-size:14px;
+    cursor:pointer;font-family:inherit;
+  }
+  .btn:hover{background:var(--gris-moyen);}
+  .btn.jaune{background:var(--jaune);color:var(--noir);}
+  .btn.jaune:hover{filter:brightness(.95);}
+  .btn.ghost{background:transparent;color:var(--noir);border:1.5px solid var(--gris-leger);}
+  .btn.small{padding:7px 12px;font-size:12.5px;border-radius:8px;}
+  .btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .error{color:#C0362C;font-size:13px;margin-top:8px;}
+  .retour{background:none;border:none;color:var(--gris-moyen);font-size:13px;cursor:pointer;padding:0;margin-bottom:18px;font-family:inherit;}
+  .retour:hover{color:var(--noir);}
+
+  /* -------- Filière tags -------- */
+  .filiere-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;color:#fff;
+  }
+  .filiere-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.85);}
+  .filiere-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px;}
+  .filiere-choice{
+    border:1.5px solid var(--gris-leger);border-radius:10px;padding:9px 10px;
+    cursor:pointer;font-size:12.5px;font-weight:600;text-align:left;background:var(--blanc);
+  }
+  .filiere-choice.actif{border-color:var(--noir);box-shadow:inset 0 0 0 1.5px var(--noir);}
+
+  /* -------- Dashboard -------- */
+  .dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--gris-leger);vertical-align:top;}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--gris-moyen);}
+  .statut{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:12px;}
+  .statut.attente{background:var(--gris-leger);color:var(--gris-moyen);}
+  .statut.repondu{background:#DDF4E3;color:#1C7C3E;}
+  .lien-box{display:flex;gap:6px;align-items:center;}
+  .lien-box input{font-size:11.5px;padding:6px 8px;}
+  .empty{color:var(--gris-moyen);font-size:13.5px;padding:18px 0;text-align:center;}
+  .section-title{font-weight:800;font-size:17px;margin:28px 0 4px;}
+  .hint{font-size:12.5px;color:var(--gris-moyen);margin:0 0 10px;}
+  details.repform{border:1px dashed var(--gris-leger);border-radius:10px;padding:10px 14px;margin-top:16px;}
+  details.repform summary{cursor:pointer;font-weight:700;font-size:13.5px;}
+
+  /* -------- Entreprise view -------- */
+  .hello-band{
+    background:var(--noir);color:var(--blanc);border-radius:10px;padding:16px 18px;margin-bottom:22px;
+  }
+  .hello-band .ap{font-weight:800;font-size:17px;}
+  .hello-band .meta{font-size:12.5px;color:var(--gris-leger);margin-top:3px;}
+  .q-block{margin-bottom:20px;}
+  .q-label{font-weight:700;font-size:13.5px;margin-bottom:8px;}
+  .choices{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    border:1.5px solid var(--gris-leger);border-radius:20px;padding:8px 14px;
+    font-size:13px;cursor:pointer;background:var(--blanc);user-select:none;
+  }
+  .chip.on{background:var(--jaune);border-color:var(--noir);font-weight:700;}
+  .merci{text-align:center;padding:30px 10px;}
+  .merci .ico{font-size:40px;}
+  footer{text-align:center;color:var(--gris-moyen);font-size:11.5px;padding:18px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo-mark">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,8 86,32 50,56 14,32" fill="#FFED00"/>
+        <polygon points="10,52 46,70 46,80 10,62" fill="#9AA0A3"/>
+        <polygon points="24,60 60,78 60,88 24,70" fill="#D1D3D5"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="b1">BTP CFA OCCITANIE</div>
+      <div class="b2">Campus des métiers de la Construction</div>
+    </div>
+    <div class="topbar-title">Individualisation des parcours<br>assistée par l'IA</div>
+  </header>
+  <main id="main"></main>
+  <footer>Pilote CFA · données réservées à l'équipe pédagogique et à l'entreprise concernée</footer>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp, onSnapshot, query
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+/* Reprend le projet Firebase déjà utilisé par Math Suivi (même CFA, même compte).
+   Nouvelle collection "enquetes_entreprises" : indépendante du document unique de Math Suivi. */
+const firebaseConfig = {
+  apiKey: "AIzaSyDgfxGHg0Gifvx8SKe7wOzpEffv2P9Oi3s",
+  authDomain: "mathsuivi-cfa.firebaseapp.com",
+  projectId: "mathsuivi-cfa",
+  storageBucket: "mathsuivi-cfa.firebasestorage.app",
+  messagingSenderId: "705292985784",
+  appId: "1:705292985784:web:c2c4666e8e7094ff0a9b4d",
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const COL = "enquetes_entreprises";
+
+const authReady = new Promise((resolve) => {
+  const unsub = onAuthStateChanged(auth, (user) => {
+    if (user) { unsub(); resolve(user); }
+  });
+  signInAnonymously(auth).catch((e) => { console.warn("auth anonyme", e.message); unsub(); resolve(null); });
+});
+
+/* ---------------- Référentiel filières (charte BTP CFA Occitanie) ---------------- */
+const FILIERES = [
+  { id: "gros-oeuvre", nom: "Gros Œuvre", couleur: "#7B599C" },
+  { id: "electricite", nom: "Électricité", couleur: "#467AB1" },
+  { id: "menuiserie", nom: "Menuiserie", couleur: "#C99A2E" },
+  { id: "piscine", nom: "Piscine", couleur: "#32909D" },
+  { id: "genie-climatique", nom: "Génie Climatique", couleur: "#80AE4F" },
+  { id: "travaux-publics", nom: "Travaux Publics", couleur: "#AE578D" },
+  { id: "finition", nom: "Finition", couleur: "#E07F3F" },
+  { id: "metallerie", nom: "Métallerie", couleur: "#D14B38" },
+  { id: "maintenance-batiments", nom: "Maintenance des Bâtiments", couleur: "#D86BA0" },
+  { id: "etudes-encadrements", nom: "Études et Encadrements", couleur: "#516966" },
+];
+const filiereById = (id) => FILIERES.find((f) => f.id === id) || { nom: id, couleur: "#3F4648" };
+
+/* ---------------- Questionnaire (générique, toutes filières) ---------------- */
+const QUESTIONS = [
+  { id: "q1", type: "chips", q: "Un entraînement adapté au niveau de l'apprenti et à votre métier vous semble :", options: ["Inutile", "Peu utile", "Utile", "Très utile"] },
+  { id: "q2", type: "chips", q: "À quelle fréquence une erreur de calcul ou de lecture de plan a-t-elle un coût sur le chantier ?", options: ["Jamais", "Rarement", "Chaque mois", "Chaque semaine"] },
+  { id: "q3", type: "chips", q: "Seriez-vous prêt à transmettre au CFA des situations réelles de votre métier (photo, plan, cas vécu) ?", options: ["Oui", "Peut-être", "Non"] },
+  { id: "q4", type: "chips", q: "Consulteriez-vous un suivi de progression en ligne, sur téléphone ?", options: ["Oui, chaque mois", "Oui, de temps en temps", "Non"] },
+  { id: "q5", type: "chips", q: "Temps que vous pourriez consacrer au suivi, par mois :", options: ["0", "Moins de 15 min", "15 à 30 min", "Plus de 30 min"] },
+  { id: "q6", type: "chips", q: "Qu'un apprenti s'entraîne avec une IA qui le guide sans donner la réponse vous semble :", options: ["Une bonne idée", "À essayer", "Je suis réservé", "Je suis contre"] },
+  { id: "q7", type: "text", q: "Une erreur récente de l'apprenti et ce qu'elle a coûté (temps, matériau, reprise) :" },
+  { id: "q8", type: "text", q: "Vos craintes éventuelles (temps, confidentialité, usage du téléphone, fiabilité de l'IA...) :" },
+  { id: "q9", type: "text", q: "Une remarque ou une idée :" },
+];
+
+/* ---------------- État ---------------- */
+let state = { vue: "accueil" };
+const params = new URLSearchParams(location.search);
+if (params.get("code")) state = { vue: "entreprise", code: params.get("code") };
+
+const main = document.getElementById("main");
+function setState(next) { state = { ...state, ...next }; render(); }
+
+/* ---------------- Rendu ---------------- */
+function render() {
+  if (state.vue === "accueil") return renderAccueil();
+  if (state.vue === "formateur-gate") return renderFormateurGate();
+  if (state.vue === "formateur") return renderFormateur();
+  if (state.vue === "entreprise") return renderEntreprise();
+}
+
+function renderAccueil() {
+  main.innerHTML = `
+    <div class="card">
+      <h1 class="home-title">Enquête entreprises</h1>
+      <p class="home-sub">Projet d'individualisation des parcours assistée par l'IA — choisissez votre espace.</p>
+      <div class="espace-grid">
+        <button class="espace-btn" id="go-formateur">
+          <span class="ico">🎓</span>
+          <span class="t">Espace Formateur</span>
+          <span class="d">Gérer les apprentis par filière, générer les liens, suivre les réponses</span>
+        </button>
+        <button class="espace-btn" id="go-entreprise">
+          <span class="ico">🏗️</span>
+          <span class="t">Espace Entreprise</span>
+          <span class="d">Répondre à l'enquête pour un apprenti précis (via le lien reçu)</span>
+        </button>
+      </div>
+    </div>`;
+  document.getElementById("go-formateur").onclick = () => setState({ vue: "formateur-gate" });
+  document.getElementById("go-entreprise").onclick = () => {
+    const code = prompt("Collez le code reçu par lien (ex : apr-xxxxxx) :");
+    if (code) setState({ vue: "entreprise", code: code.trim() });
+  };
+}
+
+function renderFormateurGate() {
+  main.innerHTML = `
+    <div class="card">
+      <button class="retour" id="retour">← Retour</button>
+      <h2 class="home-title" style="font-size:20px">Espace Formateur</h2>
+      <p class="home-sub">Code d'équipe (donné par le pilote de projet) :</p>
+      <input id="code-eq" type="password" placeholder="Code d'équipe" />
+      <div id="err" class="error"></div>
+      <div class="btn-row"><button class="btn jaune" id="valider">Entrer</button></div>
+    </div>`;
+  document.getElementById("retour").onclick = () => setState({ vue: "accueil" });
+  document.getElementById("valider").onclick = () => {
+    const v = document.getElementById("code-eq").value.trim();
+    if (v === "individualisation2027") setState({ vue: "formateur" });
+    else document.getElementById("err").textContent = "Code incorrect.";
+  };
+}
+
+let apprentisCache = [];
+async function renderFormateur() {
+  main.innerHTML = `<div class="card wide"><p class="empty">Chargement…</p></div>`;
+  await authReady;
+  const snap = await getDocs(query(collection(db, COL)));
+  apprentisCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  drawFormateur();
+}
+
+function drawFormateur() {
+  const lignes = apprentisCache
+    .sort((a, b) => (a.nom || "").localeCompare(b.nom || ""))
+    .map((a) => {
+      const f = filiereById(a.filiere);
+      const lien = `${location.origin}${location.pathname}?code=${a.id}`;
+      const repondu = !!a.reponse;
+      return `
+      <tr>
+        <td><strong>${esc(a.nom)}</strong><br><span class="filiere-tag" style="background:${f.couleur}"><span class="filiere-dot"></span>${esc(f.nom)}</span></td>
+        <td>${esc(a.entreprise || "—")}</td>
+        <td>${esc(a.tuteurNom || "—")}${a.tuteurTel ? "<br>" + esc(a.tuteurTel) : ""}</td>
+        <td><span class="statut ${repondu ? "repondu" : "attente"}">${repondu ? "Répondu" : "En attente"}</span></td>
+        <td>
+          <div class="lien-box">
+            <input readonly value="${lien}" onclick="this.select()" />
+            <button class="btn small ghost" data-copy="${lien}">Copier</button>
+          </div>
+          ${repondu ? `<button class="btn small" data-voir="${a.id}" style="margin-top:6px">Voir la réponse</button>` : ""}
+        </td>
+      </tr>`;
+    })
+    .join("");
+
+  main.innerHTML = `
+    <div class="card wide">
+      <button class="retour" id="retour">← Retour à l'accueil</button>
+      <div class="dash-head">
+        <div>
+          <h2 class="home-title" style="font-size:20px;margin-bottom:2px">Espace Formateur</h2>
+          <p class="hint">${apprentisCache.length} apprenti${apprentisCache.length > 1 ? "s" : ""} enregistré${apprentisCache.length > 1 ? "s" : ""} · ${apprentisCache.filter((a) => a.reponse).length} réponse${apprentisCache.filter((a) => a.reponse).length > 1 ? "s" : ""}</p>
+        </div>
+      </div>
+
+      ${apprentisCache.length === 0 ? '<p class="empty">Aucun apprenti enregistré pour le moment.</p>' : `
+      <table>
+        <thead><tr><th>Apprenti / filière</th><th>Entreprise</th><th>Maître d'apprentissage</th><th>Statut</th><th>Lien à transmettre</th></tr></thead>
+        <tbody>${lignes}</tbody>
+      </table>`}
+
+      <details class="repform">
+        <summary>+ Ajouter un apprenti et son entreprise</summary>
+        <div style="margin-top:12px">
+          <label>Nom de l'apprenti</label>
+          <input id="f-nom" placeholder="Prénom Nom" />
+          <label>Filière</label>
+          <div class="filiere-grid" id="f-filieres">
+            ${FILIERES.map((f) => `<button type="button" class="filiere-choice" data-f="${f.id}" style="border-color:${f.couleur}">${f.nom}</button>`).join("")}
+          </div>
+          <label>Entreprise d'accueil</label>
+          <input id="f-entreprise" placeholder="Nom de l'entreprise" />
+          <label>Maître d'apprentissage (nom)</label>
+          <input id="f-tuteur" placeholder="Nom du tuteur en entreprise" />
+          <label>Téléphone ou e-mail du tuteur (facultatif)</label>
+          <input id="f-contact" placeholder="06 ... ou nom@entreprise.fr" />
+          <div class="btn-row"><button class="btn jaune" id="f-ajouter">Ajouter et générer le lien</button></div>
+          <div id="f-err" class="error"></div>
+        </div>
+      </details>
+    </div>`;
+
+  document.getElementById("retour").onclick = () => setState({ vue: "accueil" });
+  let filiereChoisie = null;
+  document.querySelectorAll("#f-filieres .filiere-choice").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll("#f-filieres .filiere-choice").forEach((x) => x.classList.remove("actif"));
+      b.classList.add("actif");
+      filiereChoisie = b.dataset.f;
+    };
+  });
+  document.querySelectorAll("[data-copy]").forEach((b) => {
+    b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); b.textContent = "Copié !"; setTimeout(() => (b.textContent = "Copier"), 1500); };
+  });
+  document.querySelectorAll("[data-voir]").forEach((b) => {
+    b.onclick = () => { const a = apprentisCache.find((x) => x.id === b.dataset.voir); alert(formatReponse(a)); };
+  });
+  document.getElementById("f-ajouter").onclick = async () => {
+    const nom = document.getElementById("f-nom").value.trim();
+    const entreprise = document.getElementById("f-entreprise").value.trim();
+    const tuteurNom = document.getElementById("f-tuteur").value.trim();
+    const contact = document.getElementById("f-contact").value.trim();
+    const err = document.getElementById("f-err");
+    if (!nom || !filiereChoisie || !entreprise) { err.textContent = "Nom, filière et entreprise sont nécessaires."; return; }
+    const id = "apr-" + Math.random().toString(36).slice(2, 9);
+    const estEmail = contact.includes("@");
+    await setDoc(doc(db, COL, id), {
+      nom, filiere: filiereChoisie, entreprise,
+      tuteurNom: tuteurNom || null,
+      tuteurTel: !estEmail ? contact || null : null,
+      tuteurEmail: estEmail ? contact || null : null,
+      creeLe: serverTimestamp(),
+    });
+    await renderFormateur();
+  };
+}
+
+function formatReponse(a) {
+  if (!a?.reponse) return "Pas encore de réponse.";
+  return QUESTIONS.map((q) => `${q.q}\n→ ${a.reponse[q.id] || "(sans réponse)"}`).join("\n\n");
+}
+
+async function renderEntreprise() {
+  main.innerHTML = `<div class="card"><p class="empty">Chargement…</p></div>`;
+  await authReady;
+  const ref = doc(db, COL, state.code);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    main.innerHTML = `<div class="card"><p class="error">Ce lien n'est plus valide, ou le code est incorrect. Merci de contacter le CFA.</p>
+    <div class="btn-row"><button class="btn" id="retour">Retour à l'accueil</button></div></div>`;
+    document.getElementById("retour").onclick = () => setState({ vue: "accueil", code: null });
+    return;
+  }
+  const a = { id: snap.id, ...snap.data() };
+  if (a.reponse) {
+    main.innerHTML = `<div class="card"><div class="merci"><div class="ico">✅</div>
+      <h2>Merci, votre réponse a déjà été transmise</h2>
+      <p class="hint">Pour ${esc(a.nom)} — ${esc(a.entreprise)}</p></div></div>`;
+    return;
+  }
+  const f = filiereById(a.filiere);
+  main.innerHTML = `
+    <div class="card">
+      <div class="hello-band" style="background:${f.couleur}">
+        <div class="ap">Enquête entreprise — ${esc(a.nom)}</div>
+        <div class="meta">${esc(f.nom)} · ${esc(a.entreprise)}</div>
+      </div>
+      <p class="hint">10 minutes. Vos réponses aident le CFA à adapter le parcours de maths et de métier de votre apprenti, et à construire le projet d'individualisation des parcours.</p>
+      <form id="form-enquete">
+        ${QUESTIONS.map((q) => `
+          <div class="q-block">
+            <div class="q-label">${esc(q.q)}</div>
+            ${q.type === "chips"
+              ? `<div class="choices" data-chips="${q.id}">${q.options.map((o) => `<div class="chip" data-v="${esc(o)}">${esc(o)}</div>`).join("")}</div>`
+              : `<textarea data-text="${q.id}" rows="2"></textarea>`}
+          </div>`).join("")}
+        <div class="btn-row"><button class="btn jaune" type="submit">Envoyer mes réponses</button></div>
+        <div id="env-err" class="error"></div>
+      </form>
+    </div>`;
+
+  const reponse = {};
+  document.querySelectorAll("[data-chips]").forEach((grp) => {
+    const qid = grp.dataset.chips;
+    grp.querySelectorAll(".chip").forEach((c) => {
+      c.onclick = () => {
+        grp.querySelectorAll(".chip").forEach((x) => x.classList.remove("on"));
+        c.classList.add("on");
+        reponse[qid] = c.dataset.v;
+      };
+    });
+  });
+  document.querySelectorAll("[data-text]").forEach((t) => {
+    t.oninput = () => (reponse[t.dataset.text] = t.value);
+  });
+  document.getElementById("form-enquete").onsubmit = async (e) => {
+    e.preventDefault();
+    const manquantes = QUESTIONS.filter((q) => q.type === "chips" && !reponse[q.id]);
+    if (manquantes.length) {
+      document.getElementById("env-err").textContent = "Merci de répondre à toutes les questions à choix avant d'envoyer.";
+      return;
+    }
+    await updateDoc(ref, { reponse, reponduLe: serverTimestamp() });
+    render.vue = "entreprise";
+    renderEntreprise();
+  };
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+render();
+</script>
+</body>
+</html>
