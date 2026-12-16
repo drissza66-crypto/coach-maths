@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questionnaire papier — Enquête entreprises — BTP CFA Occitanie</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; color: #000; background: #fff; margin: 0; font-size: 11pt; }
+  .page { max-width: 182mm; margin: 0 auto; }
+  .bandeau { background:#000; color:#fff; padding:5mm 6mm; display:flex; justify-content:space-between; align-items:center; }
+  .bandeau b { font-size: 14pt; }
+  .bandeau .sous { font-size: 9pt; color:#D1D3D5; }
+  .bandeau .accent { background:#FFED00; width:8mm; align-self:stretch; margin: -5mm -6mm -5mm 6mm; }
+  h1 { font-size: 16pt; margin: 6mm 0 2mm; }
+  p.intro { font-size: 10pt; color:#3F4648; margin: 0 0 5mm; }
+
+  .infos { border: 1px solid #000; border-radius: 2mm; padding: 4mm 5mm; margin-bottom: 6mm; }
+  .infos .ligne { display:flex; gap: 4mm; margin-bottom: 3mm; }
+  .infos .champ { flex:1; }
+  .infos label { display:block; font-size: 8.5pt; text-transform: uppercase; letter-spacing:.3px; color:#3F4648; margin-bottom:1mm; }
+  .infos .trait { border-bottom: 1px solid #3F4648; height: 6mm; }
+
+  .question { margin-bottom: 5.5mm; break-inside: avoid; }
+  .question .q { font-weight:700; font-size: 10.5pt; margin-bottom: 2mm; }
+  .cases { display:flex; flex-wrap:wrap; gap: 3mm; }
+  .case { display:flex; align-items:center; gap: 1.5mm; font-size: 10pt; }
+  .case .box { width: 4mm; height: 4mm; border: 1.3pt solid #000; display:inline-block; flex:none; }
+  .lignes-texte .l { border-bottom: 1px solid #999; height: 6mm; }
+
+  .pied { margin-top: 8mm; font-size: 9pt; color:#3F4648; border-top: 1px dashed #999; padding-top: 3mm; }
+  .filieres { font-size: 8.5pt; color:#3F4648; margin-top:2mm; }
+
+  @media print { .noprint { display:none; } }
+</style></head><body><div class="page">
+
+<div class="bandeau"><div><b>BTP CFA OCCITANIE</b><div class="sous">Campus des métiers de la Construction</div></div></div>
+
+<h1>Enquête entreprises — version papier</h1>
+<p class="intro">Projet d'individualisation des parcours assistée par l'IA. À remplir par le maître d'apprentissage si l'entreprise n'a pas accès à internet ou préfère répondre sur papier. 10 minutes. Une fois rempli, remettez cette fiche au formateur — il saisira les réponses dans l'espace numérique, ou la fiche sera conservée telle quelle dans le dossier du projet.</p>
+
+<div class="infos">
+  <div class="ligne">
+    <div class="champ"><label>Nom de l'apprenti</label><div class="trait"></div></div>
+    <div class="champ"><label>Filière</label><div class="trait"></div></div>
+  </div>
+  <div class="ligne">
+    <div class="champ"><label>Entreprise</label><div class="trait"></div></div>
+    <div class="champ"><label>Maître d'apprentissage</label><div class="trait"></div></div>
+  </div>
+  <div class="ligne">
+    <div class="champ"><label>Date</label><div class="trait"></div></div>
+    <div class="champ"><label>Rempli par (nom)</label><div class="trait"></div></div>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">1. Un entraînement adapté au niveau de l'apprenti et à votre métier vous semble :</div>
+  <div class="cases">
+    <span class="case"><span class="box"></span>Inutile</span>
+    <span class="case"><span class="box"></span>Peu utile</span>
+    <span class="case"><span class="box"></span>Utile</span>
+    <span class="case"><span class="box"></span>Très utile</span>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">2. À quelle fréquence une erreur de calcul ou de lecture de plan a-t-elle un coût sur le chantier ?</div>
+  <div class="cases">
+    <span class="case"><span class="box"></span>Jamais</span>
+    <span class="case"><span class="box"></span>Rarement</span>
+    <span class="case"><span class="box"></span>Chaque mois</span>
+    <span class="case"><span class="box"></span>Chaque semaine</span>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">3. Seriez-vous prêt à transmettre au CFA des situations réelles de votre métier (photo, plan, cas vécu) ?</div>
+  <div class="cases">
+    <span class="case"><span class="box"></span>Oui</span>
+    <span class="case"><span class="box"></span>Peut-être</span>
+    <span class="case"><span class="box"></span>Non</span>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">4. Consulteriez-vous un suivi de progression en ligne, sur téléphone ?</div>
+  <div class="cases">
+    <span class="case"><span class="box"></span>Oui, chaque mois</span>
+    <span class="case"><span class="box"></span>Oui, de temps en temps</span>
+    <span class="case"><span class="box"></span>Non</span>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">5. Temps que vous pourriez consacrer au suivi, par mois :</div>
+  <div class="cases">
+    <span class="case"><span class="box"></span>0</span>
+    <span class="case"><span class="box"></span>Moins de 15 min</span>
+    <span class="case"><span class="box"></span>15 à 30 min</span>
+    <span class="case"><span class="box"></span>Plus de 30 min</span>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">6. Qu'un apprenti s'entraîne avec une IA qui le guide sans donner la réponse vous semble :</div>
+  <div class="cases">
+    <span class="case"><span class="box"></span>Une bonne idée</span>
+    <span class="case"><span class="box"></span>À essayer</span>
+    <span class="case"><span class="box"></span>Je suis réservé</span>
+    <span class="case"><span class="box"></span>Je suis contre</span>
+  </div>
+</div>
+
+<div class="question">
+  <div class="q">7. Une erreur récente de l'apprenti et ce qu'elle a coûté (temps, matériau, reprise) :</div>
+  <div class="lignes-texte"><div class="l"></div><div class="l"></div></div>
+</div>
+
+<div class="question">
+  <div class="q">8. Vos craintes éventuelles (temps, confidentialité, usage du téléphone, fiabilité de l'IA...) :</div>
+  <div class="lignes-texte"><div class="l"></div><div class="l"></div></div>
+</div>
+
+<div class="question">
+  <div class="q">9. Une remarque ou une idée :</div>
+  <div class="lignes-texte"><div class="l"></div><div class="l"></div></div>
+</div>
+
+<div class="pied">
+  Pilote CFA · données réservées à l'équipe pédagogique et à l'entreprise concernée.
+  <div class="filieres">Ouvert à toutes les filières du CFA — Gros Œuvre, Électricité, Menuiserie, Piscine, Génie Climatique, Travaux Publics, Finition, Métallerie, Maintenance des Bâtiments, Études et Encadrements.</div>
+</div>
+
+<p class="noprint" style="text-align:center;color:#999;font-size:9pt;margin-top:6mm">Astuce : Ctrl+P (ou Cmd+P) puis « Enregistrer au format PDF » pour imprimer ou archiver cette fiche.</p>
+</div></body></html>
