@@ -194,6 +194,7 @@ import {
   getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp, onSnapshot, query
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { jsPDF } from "https://esm.sh/jspdf@2.5.2";
 
 /* Reprend le projet Firebase déjà utilisé par Math Suivi (même CFA, même compte).
    Nouvelle collection "enquetes_entreprises" : indépendante du document unique de Math Suivi. */
@@ -331,7 +332,7 @@ function drawFormateur() {
             <input readonly value="${lien}" onclick="this.select()" />
             <button class="btn small ghost" data-copy="${lien}">Copier</button>
           </div>
-          ${repondu ? `<button class="btn small" data-voir="${a.id}" style="margin-top:6px">Voir la réponse</button>` : ""}
+          ${repondu ? `<button class="btn small" data-voir="${a.id}" style="margin-top:6px">Télécharger en PDF</button>` : ""}
         </td>
       </tr>`;
     })
@@ -387,7 +388,10 @@ function drawFormateur() {
     b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); b.textContent = "Copié !"; setTimeout(() => (b.textContent = "Copier"), 1500); };
   });
   document.querySelectorAll("[data-voir]").forEach((b) => {
-    b.onclick = () => { const a = apprentisCache.find((x) => x.id === b.dataset.voir); alert(formatReponse(a)); };
+    b.onclick = () => {
+      const a = apprentisCache.find((x) => x.id === b.dataset.voir);
+      genererPdfReponse(a);
+    };
   });
   document.getElementById("f-ajouter").onclick = async () => {
     const nom = document.getElementById("f-nom").value.trim();
@@ -409,9 +413,102 @@ function drawFormateur() {
   };
 }
 
-function formatReponse(a) {
-  if (!a?.reponse) return "Pas encore de réponse.";
-  return QUESTIONS.map((q) => `${q.q}\n→ ${a.reponse[q.id] || "(sans réponse)"}`).join("\n\n");
+function hexToRgb(hex) {
+  const m = String(hex).replace("#", "");
+  return [parseInt(m.slice(0, 2), 16), parseInt(m.slice(2, 4), 16), parseInt(m.slice(4, 6), 16)];
+}
+function slugify(s) {
+  return String(s || "apprenti")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+function dateFr(ts) {
+  try { return ts?.toDate ? ts.toDate().toLocaleDateString("fr-FR") : "—"; } catch { return "—"; }
+}
+
+function genererPdfReponse(a) {
+  const f = filiereById(a.filiere);
+  const [fr, fg, fb] = hexToRgb(f.couleur);
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const pageW = 210, marginX = 16, maxWidth = pageW - marginX * 2;
+  let y;
+
+  // Bandeau noir (en-tête CFA)
+  doc.setFillColor(0, 0, 0);
+  doc.rect(0, 0, pageW, 20, "F");
+  doc.setFillColor(255, 237, 0);
+  doc.rect(pageW - 14, 0, 14, 20, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13);
+  doc.text("BTP CFA OCCITANIE", marginX, 9);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  doc.text("Campus des métiers de la Construction", marginX, 14.5);
+
+  // Bandeau couleur filière
+  doc.setFillColor(fr, fg, fb);
+  doc.rect(0, 20, pageW, 20, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.text(`Enquête entreprise — ${a.nom || ""}`, marginX, 32);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.text(`${f.nom} · ${a.entreprise || ""}`, marginX, 37.5);
+
+  y = 50;
+  doc.setTextColor(0, 0, 0);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.text("Informations", marginX, y);
+  y += 7;
+  doc.setFontSize(10);
+  const infos = [
+    ["Apprenti", a.nom || "—"],
+    ["Filière", f.nom],
+    ["Entreprise", a.entreprise || "—"],
+    ["Maître d'apprentissage", a.tuteurNom || "—"],
+    ["Contact", a.tuteurTel || a.tuteurEmail || "—"],
+    ["Répondu le", dateFr(a.reponduLe)],
+  ];
+  infos.forEach(([label, val]) => {
+    doc.setFont("helvetica", "bold");
+    doc.text(`${label} :`, marginX, y);
+    doc.setFont("helvetica", "normal");
+    doc.text(String(val), marginX + 48, y);
+    y += 6;
+  });
+
+  y += 3;
+  doc.setDrawColor(209, 211, 213);
+  doc.line(marginX, y, pageW - marginX, y);
+  y += 9;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("Réponses au questionnaire", marginX, y);
+  y += 8;
+
+  QUESTIONS.forEach((q) => {
+    if (y > 265) { doc.addPage(); y = 20; }
+    doc.setTextColor(0, 0, 0);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    const qLines = doc.splitTextToSize(q.q, maxWidth);
+    doc.text(qLines, marginX, y);
+    y += qLines.length * 5 + 2;
+
+    if (y > 275) { doc.addPage(); y = 20; }
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(63, 70, 72);
+    const reponseTexte = a.reponse?.[q.id] || "(sans réponse)";
+    const rLines = doc.splitTextToSize(`→ ${reponseTexte}`, maxWidth - 4);
+    doc.text(rLines, marginX + 4, y);
+    y += rLines.length * 5 + 6;
+  });
+
+  doc.save(`enquete-${slugify(a.nom)}.pdf`);
 }
 
 async function renderEntreprise() {
